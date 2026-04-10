@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsHub - Portal Berita Modern Indonesia</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo">
+                    <i class="fas fa-newspaper"></i>
+                    <span>WahyuNews</span>
+                </div>
+                <div class="search-box">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Cari berita terkini...">
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" class="nav-link active"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="#politik" class="nav-link"><i class="fas fa-landmark"></i> Politik</a></li>
+                    <li><a href="#ekonomi" class="nav-link"><i class="fas fa-chart-line"></i> Ekonomi</a></li>
+                    <li><a href="#teknologi" class="nav-link"><i class="fas fa-laptop"></i> Teknologi</a></li>
+                    <li><a href="#kirim-artikel" class="nav-link"><i class="fas fa-edit"></i> Kirim Artikel</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Berita Terkini & Terpercaya</h1>
+                <p>Dapatkan informasi terbaru dari seluruh Indonesia dengan desain modern dan user experience terbaik</p>
+                <div class="cta-buttons">
+                    <a href="#berita-terkini" class="btn btn-primary">
+                        <i class="fas fa-play"></i>
+                        Mulai Baca
+                    </a>
+                    <a href="#kirim-artikel" class="btn btn-secondary">
+                        <i class="fas fa-edit"></i>
+                        Kirim Artikel
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured News -->
+        <section class="container">
+            <h2 class="section-title">📰 Berita Populer</h2>
+            <div class="news-grid" id="newsGrid">
+                <!-- Cards akan di-generate oleh JS -->
+            </div>
+        </section>
+
+        <!-- Form Kirim Artikel -->
+        <section class="form-section" id="kirim-artikel">
+            <div class="container">
+                <h2 class="form-title">📝 Kirim Artikel Anda</h2>
+                <form class="form-grid" id="articleForm">
+                    <div class="form-group">
+                        <label for="authorName"><i class="fas fa-user"></i> Nama Penulis *</label>
+                        <input type="text" class="form-control" id="authorName" name="authorName" required minlength="2">
+                        <span class="error" id="authorNameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <span class="error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> No. Telepon *</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" required pattern="[0-9]{10,13}">
+                        <span class="error" id="phoneError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title"><i class="fas fa-heading"></i> Judul Artikel *</label>
+                        <input type="text" class="form-control" id="title" name="title" required minlength="5">
+                        <span class="error" id="titleError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category"><i class="fas fa-tags"></i> Kategori *</label>
+                        <select class="form-control" id="category" name="category" required>
+                            <option value="">Pilih Kategori</option>
+                            <option value="politik">🏛️ Politik</option>
+                            <option value="ekonomi">📈 Ekonomi</option>
+                            <option value="teknologi">💻 Teknologi</option>
+                            <option value="olahraga">⚽ Olahraga</option>
+                            <option value="hiburan">🎭 Hiburan</option>
+                        </select>
+                        <span class="error" id="categoryError"></span>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label><i class="fas fa-align-left"></i> Konten Artikel</label>
+                        <textarea class="form-control" rows="5" placeholder="Tulis artikel Anda di sini..."></textarea>
+                    </div>
+
+                    <div class="form-group checkbox-group full-width">
+                        <label><i class="fas fa-check-square"></i> Tag Artikel</label>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="breaking" name="tags" value="breaking">
+                            <label for="breaking">🚨 Breaking News</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="exclusive" name="tags" value="exclusive">
+                            <label for="exclusive">🔥 Eksklusif</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="featured" name="tags" value="featured">
+                            <label for="featured">⭐ Featured</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <button type="submit" class="btn btn-primary full-width">
+                            <i class="fas fa-paper-plane"></i>
+                            Kirim Artikel
+                        </button>
+                    </div>
+                </form>
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    Artikel berhasil dikirim! Terima kasih telah berkontribusi ke NewsHub.
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Articles -->
+        <section class="dynamic-section container" id="berita-terkini">
+            <h2 class="section-title">📋 Artikel Dinamis</h2>
+            <div class="add-item-form">
+                <input type="text" id="newArticleTitle" class="form-control" placeholder="Masukkan judul artikel baru...">
+                <button class="btn btn-primary" onclick="addArticle()">
+                    <i class="fas fa-plus"></i> Tambah
+                </button>
+            </div>
+            <div class="dynamic-list" id="dynamicList">
+                <!-- Items akan di-generate oleh JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <p>&copy; 2026 <strong>WahyuNews</strong> - Portal Berita Modern Indonesia. Dibuat untuk memenuhi tugas praktek web programing ❤️</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
